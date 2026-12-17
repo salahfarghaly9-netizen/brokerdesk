@@ -79,12 +79,13 @@ function reqDetail(id) {
     '<dt>Co-pay / deductible</dt><dd>' + r.specs.copay + '% · ' + egp(r.specs.deductible) + '</dd>' +
     '<dt>Add-ons</dt><dd>' + [r.specs.maternity ? 'maternity' : '', r.specs.dental ? 'dental' : '', r.specs.optical ? 'optical' : ''].filter(Boolean).join(', ') + (r.specs.maternity || r.specs.dental || r.specs.optical ? '' : 'none') + '</dd>' +
     '<dt>Indicative premium</dt><dd class="num">' + egp(e.total) + ' (' + egp(e.perMember) + ' per member)</dd></dl>' +
-    '<div class="note" style="margin-top:14px">Indicative only — the insurer\'s final premium and terms replace this once the broker places the plan.</div></div></div>' +
+    '<div class="note" style="margin-top:14px">Indicative only — the insurer\'s final premium and terms replace this once the broker places the plan.</div>'+
+    '<div class="warnline" style="margin-top:10px"><b>Saved in this browser only.</b> The broker sees this request in the system on the same device and browser. Nothing is emailed, and no insurer receives it.</div></div></div>' +
     '<div class="box"><div class="box-head"><h3>Messages with the broker</h3></div><div class="box-body">' + thread(r.messages) +
     '<div class="field"><label>Reply</label><textarea id="msg" rows="3" placeholder="Add anything the broker should know"></textarea></div>' +
-    '<button class="btn sm" id="sendmsg">Send</button></div></div></div>' +
+    '<button class="btn sm" id="sendmsg">Save demo message</button></div></div></div>' +
     '<div class="box" style="margin-top:16px"><div class="box-head"><h3>Where it stands</h3></div><div class="box-body">' +
-    timeline(['Sent', 'With broker', 'Quotes ready', 'Decision'], r.status === 'Sent to broker' ? 'Sent' : r.status) +
+    timeline(['Sent', 'With broker', 'Quotes ready', 'Decision'], (r.status === 'Sent to broker' || r.status === 'Saved (demo)') ? 'Sent' : r.status) +
     '<div class="tiny muted" style="margin-top:10px">The broker moves this forward from the system side; you see it here without asking.</div></div></div>';
 }
 
@@ -95,9 +96,10 @@ function claimForm() {
     '<div class="field"><label>Provider</label><input id="m_prov" placeholder="Hospital, lab or pharmacy" value="Downtown Diagnostic Lab"></div></div>' +
     '<div class="row-2"><div class="field"><label>Date of treatment</label><input id="m_date" type="date" value="2026-12-15"></div>' +
     '<div class="field"><label>Amount paid (EGP)</label><input id="m_amt" type="number" min="0" value="4200"></div></div>' +
+    '<div class="warnline"><b>Demo — fictional data only.</b> Do not type a real patient\'s name, diagnosis or a real receipt here.</div>' +
     '<div class="field"><label>Diagnosis or reason</label><input id="m_diag" placeholder="e.g. J06.9 acute upper respiratory infection" value="J06.9 Acute upper respiratory infection"></div>' +
     '<div class="field"><label>Receipt</label><input id="m_file" type="file" accept="image/*,.pdf"><div class="tiny muted" style="margin-top:6px">Demo: the file name is recorded, the file is not uploaded anywhere.</div></div>' +
-    '<button class="btn" id="sendclaim">Submit the claim</button></div>';
+    '<button class="btn" id="sendclaim">Save demo claim</button></div>';
 }
 function submitClaim() {
   const f = $('#m_file');
@@ -109,7 +111,7 @@ function submitClaim() {
     messages: [{ from: 'client', text: 'Claim submitted with ' + (f && f.files && f.files[0] ? 'a receipt' : 'no receipt') + '.', at: new Date().toISOString() }]
   };
   if (!c.member || !c.provider || !c.amount) { toast('Member, provider and amount are needed'); return; }
-  P.claims.unshift(c); psave(); location.hash = '#claim/' + c.id; toast('Claim ' + c.ref + ' received');
+  P.claims.unshift(c); psave(); location.hash = '#claim/' + c.id; toast('Claim ' + c.ref + ' saved in this browser (demo)');
 }
 function claimDetail(id) {
   const c = findClaim(id); if (!c) return head('Not found', 'This claim is not in the browser storage', '');
@@ -121,27 +123,28 @@ function claimDetail(id) {
     '<dt>Policy request</dt><dd>' + esc(c.requestRef || '—') + '</dd></dl>' +
     '<div class="note" style="margin-top:14px">A reimbursement is paid by the insurer, not by the broker. The broker\'s job is to keep it moving and to argue a shortfall.</div></div></div>' +
     '<div class="box"><div class="box-head"><h3>Status</h3></div><div class="box-body">' + timeline(CLAIM_STEPS, c.status) +
-    '<div class="field" style="margin-top:14px"><label>Add a message</label><textarea id="cmsg" rows="2"></textarea></div><button class="btn sm" id="csend">Send</button>' +
+    '<div class="field" style="margin-top:14px"><label>Add a message</label><textarea id="cmsg" rows="2"></textarea></div><button class="btn sm" id="csend">Save demo message</button>' +
     thread(c.messages) + '</div></div></div>';
 }
 
 function inquiryForm() {
   return head('Ask a question', 'Cover, exclusions, a hospital, a rejection', 'استفسار') +
-    '<div class="panel" style="max-width:640px"><div class="hint">Anything you send here lands in the broker\'s inbox in BrokerDesk, and the answer comes back here.</div>' +
+    '<div class="panel" style="max-width:640px"><div class="hint">Anything you save here lands in the broker\'s inbox in BrokerDesk, and the answer comes back here.</div>' +
+    '<div class="warnline"><b>Demo — fictional data only.</b> Do not describe a real client, a real member or a real medical case.</div>' +
     '<div class="field"><label>Subject</label><input id="q_sub" placeholder="e.g. Is physiotherapy covered?" value="Does the plan cover a second opinion?"></div>' +
     '<div class="field"><label>Your question</label><textarea id="q_body" rows="4" placeholder="What do you need to know?">The partner wants a second opinion before surgery. Is that covered inside the limit, and does it need pre-authorisation?</textarea></div>' +
-    '<button class="btn" id="sendinq">Send the question</button></div>';
+    '<button class="btn" id="sendinq">Save demo question</button></div>';
 }
 function submitInq() {
   const q = { id: 'pinq-' + Date.now(), ref: refOf('INQ'), at: new Date().toISOString(), subject: $('#q_sub').value.trim(), body: $('#q_body').value.trim(), status: 'Open', messages: [{ from: 'client', text: $('#q_body').value.trim(), at: new Date().toISOString() }] };
   if (!q.subject || !q.body) { toast('A subject and a question are needed'); return; }
-  P.inquiries.unshift(q); psave(); location.hash = '#inq/' + q.id; toast('Question ' + q.ref + ' sent');
+  P.inquiries.unshift(q); psave(); location.hash = '#inq/' + q.id; toast('Question ' + q.ref + ' saved in this browser (demo)');
 }
 function inqDetail(id) {
   const q = findInq(id); if (!q) return head('Not found', 'This question is not in the browser storage', '');
   return head(esc(q.subject), q.ref + ' · ' + when(q.at), '') +
     '<div class="box" style="max-width:760px"><div class="box-body">' + timeline(INQ_STEPS, q.status) + thread(q.messages) +
-    '<div class="field"><label>Follow up</label><textarea id="qmsg" rows="2"></textarea></div><button class="btn sm" id="qsend">Send</button></div></div>';
+    '<div class="field"><label>Follow up</label><textarea id="qmsg" rows="2"></textarea></div><button class="btn sm" id="qsend">Save demo message</button></div></div>';
 }
 
 function route() {

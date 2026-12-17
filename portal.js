@@ -91,7 +91,7 @@ function stepsBar() {
 
 function stepWho() {
   const c = W.client;
-  return '<div class="panel"><h3>Who is asking</h3><div class="hint">A company scheme, or a family / individual plan. This decides the group-size factor.</div>' +
+  return '<div class="panel"><h3>Who is asking</h3><div class="hint">A company scheme, or a family / individual plan. This decides the group-size factor.</div><div class="warnline"><b>Demo — fictional data only.</b> Do not enter the contact details of a real company or a real person. This build has no server and no login.</div>' +
     '<div class="chips" style="margin-bottom:16px">' +
     ['company', 'family'].map((k) => '<button class="chip2 ' + (W.kind === k ? 'on' : '') + '" data-kind="' + k + '">' + (k === 'company' ? 'A company scheme' : 'Family / individual') + '</button>').join('') + '</div>' +
     '<div class="row-2"><div class="field"><label>Your name</label><input id="c_name" value="' + esc(c.name) + '"></div>' +
@@ -103,7 +103,7 @@ function stepWho() {
 }
 
 function stepPeople() {
-  return '<div class="panel"><h3>People and ages</h3><div class="hint">Age is the single biggest driver. Add each person with their age at the start of cover.</div>' +
+  return '<div class="panel"><h3>People and ages</h3><div class="hint">Age is the single biggest driver. Add each person with their age at the start of cover.</div><div class="warnline"><b>Demo — fictional data only.</b> Do not enter real employee or family names, ages or medical details.</div>' +
     '<div class="mrow" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#8A97A6"><span>Relation / role</span><span>Age</span><span>Chronic</span><span></span></div>' +
     W.members.map((m, i) => '<div class="mrow"><input data-i="' + i + '" data-f="rel" value="' + esc(m.rel) + '">' +
       '<input data-i="' + i + '" data-f="age" type="number" min="0" max="99" value="' + esc(m.age) + '">' +
@@ -144,7 +144,7 @@ function stepPrice() {
     '<table class="tbl2" style="margin-top:16px"><thead><tr><th>Member</th><th>Age</th><th>Band</th><th class="right">Rate</th><th class="right">Chronic</th></tr></thead><tbody>' +
     e.rows.map((r) => '<tr><td>' + esc(r.rel) + '</td><td class="num">' + esc(r.age) + '</td><td>' + r.band + '</td><td class="right num">' + egp(r.base) + '</td><td class="right num">' + (r.chronic ? egp(r.chronic) : '—') + '</td></tr>').join('') +
     '</tbody></table>' +
-    '<div style="display:flex;gap:9px;margin-top:18px;flex-wrap:wrap"><button class="btn ghost" data-prev="1">Adjust</button><button class="btn" id="sendreq">Send to the broker</button></div></div>' +
+    '<div style="display:flex;gap:9px;margin-top:18px;flex-wrap:wrap"><button class="btn ghost" data-prev="1">Adjust</button><button class="btn" id="sendreq">Save demo request</button></div></div>' +
     '<div><div class="panel"><h3>What moves the price</h3><table class="tbl2"><tbody>' +
     e.lines.map((l) => '<tr><td>' + esc(l.label) + '<div class="tiny muted">' + esc(l.note) + '</div></td><td class="right num" style="white-space:nowrap">' + (l.amount >= 0 ? '+' : '') + egp(l.amount) + '</td></tr>').join('') +
     '<tr><td><b>Indicative total</b></td><td class="right num"><b>' + egp(total) + '</b></td></tr></tbody></table></div>' +
@@ -164,11 +164,11 @@ function submitRequest() {
     id: 'preq-' + Date.now(), ref: refOf('REQ'), at: new Date().toISOString(),
     kind: W.kind, client: Object.assign({}, W.client), members: W.members.map((m) => ({ rel: m.rel, age: m.age, chronic: !!m.chronic })),
     specs: Object.assign({}, W.specs), estimate: { total: e.total, perMember: e.perMember, monthly: e.monthly },
-    status: 'Sent to broker', messages: [{ from: 'client', text: 'Request sent from the portal.', at: new Date().toISOString() }]
+    status: 'Saved (demo)', messages: [{ from: 'client', text: 'Request sent from the portal.', at: new Date().toISOString() }]
   };
   P.requests.unshift(req); psave();
   location.hash = '#req/' + req.id;
-  toast('Request ' + req.ref + ' sent to the broker');
+  toast('Request ' + req.ref + ' saved in this browser (demo)');
 }
 
 function renderNew() {
