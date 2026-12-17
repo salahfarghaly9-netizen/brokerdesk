@@ -165,6 +165,7 @@ function route() {
   $$('[data-req]').forEach((el) => { el.onclick = () => { location.hash = '#req/' + el.dataset.req; }; });
   $$('[data-clm]').forEach((el) => { el.onclick = () => { location.hash = '#claim/' + el.dataset.clm; }; });
   $$('[data-inq]').forEach((el) => { el.onclick = () => { location.hash = '#inq/' + el.dataset.inq; }; });
+  window.scrollTo(0, 0);
 }
 function mark(k) { $$('#pnav a').forEach((a) => a.classList.toggle('on', a.dataset.r === k)); }
 window.addEventListener('hashchange', route);

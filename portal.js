@@ -64,7 +64,7 @@ function price(members, specs, kind, gov) {
       { label: 'Deductible ' + dd.label, amount: r2(dedAdj), note: dd.f === 1 ? 'no change' : ((dd.f - 1) * 100).toFixed(0) + '% on base' },
       { label: 'Chronic loading', amount: r2(chronicSum), note: members.filter((m) => m.chronic).length + ' member(s) declared, +18% each' },
       { label: 'Governorate — ' + gv.label, amount: r2(govAdj), note: ((gv.f - 1) * 100).toFixed(0) + '% on base' },
-      { label: sz.label + ' factor', amount: r2(sizeAdj), note: ((sz.f - 1) * 100).toFixed(0) + '% on base and loadings' },
+      { label: (kind === 'company' ? 'Group size ' + sz.label : 'Individual / family loading'), amount: r2(sizeAdj), note: ((sz.f - 1) * 100).toFixed(0) + '% on base and loadings' },
       { label: 'Maternity', amount: r2(mat), note: specs.maternity ? (matPct * 100).toFixed(0) + '% rider, waiting period applies' : 'not included' },
       { label: 'Dental', amount: r2(den), note: specs.dental ? '6% rider' : 'not included' },
       { label: 'Optical', amount: r2(opt), note: specs.optical ? '4% rider' : 'not included' }
