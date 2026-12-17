@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrokerDesk — client portal (demo)</title>
+<meta name="description" content="BrokerDesk client portal: build a medical insurance plan, see an indicative premium with the assumptions on screen, send the request to the broker, and follow claims and inquiries.">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .p-top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .p-top .site-wrap{display:flex;align-items:center;gap:14px;height:64px}
+  .p-nav{display:flex;gap:6px;margin-left:14px}
+  .p-nav a{font-size:13px;font-weight:600;color:var(--ink2);padding:8px 11px;border-radius:9px}
+  .p-nav a:hover{background:var(--line2)}
+  .p-nav a.on{background:var(--brand-soft);color:var(--brand)}
+  .p-main{max-width:1040px;margin:0 auto;padding:26px 22px 70px}
+  .steps{display:flex;gap:8px;margin:6px 0 22px;flex-wrap:wrap}
+  .steps div{flex:1;min-width:150px;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;font-size:12px;color:var(--muted)}
+  .steps div b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:2px}
+  .steps div.on{border-color:var(--brand2);box-shadow:0 0 0 3px #E8F2F8}
+  .steps div.done{border-color:#BFE6D3;background:#F6FDF9}
+  .mrow{display:grid;grid-template-columns:1.2fr 90px 90px 40px;gap:10px;align-items:center;margin-bottom:8px}
+  .mrow input,.mrow select{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;font-family:inherit;width:100%}
+  .mrow .x{border:1px solid var(--line);background:#fff;border-radius:9px;height:34px;color:var(--bad);font-weight:700}
+  .price{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+  .bigprice{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip2{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+  .chip2.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tbl2{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl2 td,.tbl2 th{padding:9px 10px;border-bottom:1px solid var(--line2);text-align:left}
+  .tbl2 th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+  .tbl2 tr:last-child td{border-bottom:0}
+  .thread{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+  .msg{max-width:86%;padding:10px 13px;border-radius:12px;font-size:13px}
+  .msg.client{background:var(--brand-soft);color:#0B3F5C;align-self:flex-start}
+  .msg.broker{background:var(--line2);color:var(--ink);align-self:flex-end}
+  .msg .who{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:3px}
+  .timeline{display:flex;gap:0;margin:14px 0 4px;flex-wrap:wrap}
+  .timeline div{flex:1;min-width:120px;font-size:11.5px;color:var(--muted);border-top:3px solid var(--line);padding-top:8px}
+  .timeline div.done{border-top-color:var(--ok);color:#0B7A4D;font-weight:700}
+  .timeline div.now{border-top-color:var(--warn);color:#9A6104;font-weight:700}
+  .k{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;font-size:13px}
+  .k dt{color:var(--muted);font-weight:600}
+  .k dd{margin:0;font-weight:600}
+  @media(max-width:820px){.price{grid-template-columns:1fr}.mrow{grid-template-columns:1fr 70px 70px 36px}.p-nav{display:none}}
+</style>
+</head>
+<body>
+<div class="demo-strip"><b>Demo portal.</b> Indicative pricing from published planning factors, not an insurer's tariff. Nothing is sent to a real insurer.</div>
+<header class="p-top">
+  <div class="site-wrap">
+    <a class="logo" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#0B7FA8"/><path d="M9 21V11l7-3 7 3v10l-7 3-7-3z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 17.5h3l1.5-3 2 5 1.5-2h2" stroke="#8FE3C0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>BrokerDesk</span>
+    </a>
+    <span class="badge">Client portal</span>
+    <nav class="p-nav" id="pnav">
+      <a href="#home" data-r="home">My requests</a>
+      <a href="#new" data-r="new">New request</a>
+      <a href="#claim" data-r="claim">Submit a claim</a>
+      <a href="#inquiry" data-r="inquiry">Ask a question</a>
+    </nav>
+    <span class="userchip" style="margin-left:auto"><span class="av">NS</span>Nadia Sherif · Zamalek Legal LLP</span>
+    <a class="btn ghost sm" href="app.html">Broker view</a>
+  </div>
+</header>
+<main class="p-main" id="app"></main>
+<div class="appfoot" style="max-width:1040px;margin:0 auto">
+  <span>BrokerDesk client portal, demo build · Designed and developed by Salah Farghaly</span>
+  <span><a href="index.html" style="color:#0B7FA8;font-weight:700">Public site</a></span>
+</div>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="portal.js"></script>
+<script src="portal2.js"></script>
+</body>
+</html>

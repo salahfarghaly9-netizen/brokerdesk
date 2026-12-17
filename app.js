@@ -1,5 +1,5 @@
 /* BrokerDesk shell: routing, search, boot */
-const ORDER = ['dashboard', 'clients', 'members', 'insurers', 'quotes', 'policies', 'approvals', 'rejections', 'renewals', 'reports'];
+const ORDER = ['dashboard', 'clients', 'members', 'insurers', 'quotes', 'policies', 'approvals', 'rejections', 'renewals', 'portal', 'reports'];
 const ACTIONS = {
   dashboard: [['New quote request', 'quotes'], ['Log a case', 'approvals']],
   clients: [['Add client', null]],
@@ -10,6 +10,7 @@ const ACTIONS = {
   approvals: [['New pre-authorisation', null]],
   rejections: [['Draft appeal', null]],
   renewals: [['Export renewal list', null]],
+  portal: [['Open the client portal', null]],
   reports: [['Export pack', null]]
 };
 function key() { const h = (location.hash || '#dashboard').slice(1); return ORDER.indexOf(h) >= 0 ? h : 'dashboard'; }
