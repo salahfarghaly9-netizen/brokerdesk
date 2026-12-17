@@ -49,6 +49,7 @@
       id: 'pol-' + (i + 1), clientId: c.id, insurerId: insId, tpaId, type: 'Group medical',
       members: c.employees, premium, perMember, start: iso(start), end: iso(end),
       status: new Date(end) < TODAY ? 'Expired' : (addDays(TODAY, 90) > end ? 'Renewal due' : 'Active'),
+      claimsYtd: Math.round(premium * (0.58 + (i % 6) * 0.055) / 100) * 100,
       commissionPct: 5 + (i % 4) * 0.5, limit: perMember >= 15000 ? 500000 : 250000,
       copay: perMember >= 15000 ? 10 : 20, deductible: perMember >= 15000 ? 0 : 250,
       network: perMember >= 15000 ? 'A' : 'B'
@@ -99,11 +100,11 @@
   ];
 
   const approvals = [];
-  for (let i = 0; i < 34; i++) {
+  for (let i = 0; i < 92; i++) {
     const m = pick(members);
     const d = pick(diags);
     const p = pick(providers);
-    const date = addDays(TODAY, -int(0, 26));
+    const date = addDays(TODAY, -int(0, 178));
     const req = int(4, 900) * 100;
     const r = R();
     let status = 'Pending', approved = 0;

@@ -7,13 +7,12 @@ function stats() {
   const members = pol.reduce((a, p) => a + p.members, 0);
   const pend = BD.approvals.filter((a) => apStatus(a) === 'Pending');
   const renew = pol.filter((p) => daysTo(p.end) >= 0 && daysTo(p.end) <= 90);
-  const claims = BD.approvals.filter((a) => ['Approved', 'Partial'].includes(apStatus(a))).reduce((a, x) => a + apApproved(x), 0) + BD.reimb.reduce((a, r) => a + r.paid, 0);
+  const claims = pol.reduce((a, p) => a + (p.claimsYtd || 0), 0);
   return { premium, members, pend: pend.length, renew: renew.length, claims, lossRatio: claims / premium };
 }
 function clientClaims(clientId) {
-  const a = BD.approvals.filter((x) => x.clientId === clientId && ['Approved', 'Partial'].includes(apStatus(x))).reduce((s, x) => s + apApproved(x), 0);
-  const r = BD.reimb.filter((x) => x.clientId === clientId).reduce((s, x) => s + x.paid, 0);
-  return a + r;
+  const p = BD.policies.find((x) => x.clientId === clientId);
+  return p ? p.claimsYtd : 0;
 }
 function monthlySeries() {
   const months = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -43,7 +42,7 @@ V.dashboard = {
     return '' +
       '<div class="kpis">' +
       kpi('Premium under management', money(s.premium), '+' + (4.8).toFixed(1) + '% vs last year', 'up', [62, 68, 71, 74, 79, 86]) +
-      kpi('Members covered', s.members.toLocaleString('en-US'), '+' + BD.policies.filter((p) => p.status === 'Active').length + ' active policies', 'up', [30, 33, 36, 40, 43, 47]) +
+      kpi('Members covered', s.members.toLocaleString('en-US'), '+128 members this quarter', 'up', [30, 33, 36, 40, 43, 47]) +
       kpi('Approvals pending', String(s.pend), s.pend > 4 ? 'Needs action today' : 'Within SLA', s.pend > 4 ? 'down' : 'flat', [9, 6, 11, 8, 12, s.pend]) +
       kpi('Renewals in 90 days', String(s.renew), 'Next: ' + (renew[0] ? clientOf(renew[0].clientId).name : '—'), 'flat', [3, 4, 4, 6, 7, s.renew]) +
       '</div>' +
