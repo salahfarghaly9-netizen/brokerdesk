@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrokerDesk — insurance brokerage system (demo)</title>
+<meta name="description" content="BrokerDesk: the working system of a medical insurance brokerage — clients, members, insurers, quotes, policies, approvals, rejections, renewals and reports. Demo data.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="logo" href="index.html">
+      <svg class="mark" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#0B7FA8"/><path d="M9 21V11l7-3 7 3v10l-7 3-7-3z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 17.5h3l1.5-3 2 5 1.5-2h2" stroke="#8FE3C0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>BrokerDesk</span>
+    </a>
+    <div class="nav-group">
+      <div class="nav-label">Operations</div>
+      <a class="item" href="#dashboard" data-r="dashboard"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>Dashboard</a>
+      <a class="item" href="#clients" data-r="clients"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 14V6l5-3 5 3v8"/><path d="M6 14v-4h4v4"/></svg>Clients</a>
+      <a class="item" href="#members" data-r="members"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 14c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5"/></svg>Members</a>
+      <a class="item" href="#insurers" data-r="insurers"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l5 2v5c0 3-2.2 4.6-5 5-2.8-.4-5-2-5-5V4l5-2z"/></svg>Insurers &amp; TPAs</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Placement</div>
+      <a class="item" href="#quotes" data-r="quotes"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3h10M3 8h10M3 13h6"/></svg>Quotes</a>
+      <a class="item" href="#policies" data-r="policies"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 6h5M5.5 9h5"/></svg>Policies</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Service</div>
+      <a class="item" href="#approvals" data-r="approvals"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>Approvals</a>
+      <a class="item" href="#rejections" data-r="rejections"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg>Rejections</a>
+      <a class="item" href="#renewals" data-r="renewals"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.5V8l2.5 1.5"/></svg>Renewals</a>
+      <a class="item" href="#reports" data-r="reports"><svg class="ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13V8M8 13V3M13 13V6"/></svg>Reports</a>
+    </div>
+    <div class="side-foot">
+      Demo workspace<br>Sample data only
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="crumb" id="crumb">Operations</span>
+      <span class="badge demo">Demo data</span>
+      <div class="searchbox">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0B1524" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+        <input id="gsearch" placeholder="Search this screen…" aria-label="Search">
+      </div>
+      <a class="btn ghost sm" href="index.html">Public site</a>
+      <span class="userchip"><span class="av">SF</span>Salah F. · Manager</span>
+    </div>
+    <div class="content" id="view"></div>
+    <div class="appfoot">
+      <span>BrokerDesk — brokerage operating system, demo build · Designed and developed by Salah Farghaly</span>
+      <span><a href="#" id="reset" style="color:#0B7FA8;font-weight:700">Reset demo data</a></span>
+    </div>
+  </div>
+</div>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="views.js"></script>
+<script src="ops.js"></script>
+<script src="cases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
