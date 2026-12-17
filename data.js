@@ -117,7 +117,7 @@
       id: 'ap-' + (i + 1), ref: 'PA-26-' + (1200 + i), memberId: m.id, clientId: m.clientId,
       insurerId: pol.insurerId, tpaId: pol.tpaId, provider: p[0], providerType: p[1],
       date: iso(date), diagnosis: d[1], icd: d[0], requested: req, approved,
-      status, tatHours: status === 'Pending' ? null : int(1, 46),
+      status, tatHours: status === 'Pending' ? null : (function () { const t = R(); return t < 0.55 ? int(1, 6) : t < 0.85 ? int(6, 18) : t < 0.96 ? int(18, 30) : int(30, 52); })(),
       channel: pick(['Portal', 'Call center', 'Email', 'Provider portal']),
       notes: status === 'Rejected' ? pick(['Outside the agreed network for this plan.', 'Waiting period not completed for this condition.', 'Medical necessity not supported by the submitted report.']) : ''
     });

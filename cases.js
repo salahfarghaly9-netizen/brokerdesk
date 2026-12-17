@@ -157,7 +157,7 @@ V.reports = {
       '<div class="cols c2">' +
       '<div class="box"><div class="box-head"><h3>Premium and claims, EGP thousands</h3></div><div class="box-body">' + lineChart([{ name: 'Premium', color: '#0B7FA8', values: premSeries }, { name: 'Claims', color: '#C0392B', values: claimSeries }], m.months) + '</div></div>' +
       '<div class="box"><div class="box-head"><h3>Turnaround time</h3></div><div class="box-body" style="display:flex;gap:18px;align-items:center">' + donut([{ value: tat[0], color: '#0F9D63' }, { value: tat[1], color: '#0B7FA8' }, { value: tat[2], color: '#C77D08' }, { value: tat[3], color: '#C0392B' }]) +
-      '<div class="tiny" style="line-height:2"><div><b>' + tat[0] + '</b> cases under 4 h</div><div><b>' + tat[1] + '</b> 4–12 h</div><div><b>' + tat[2] + '</b> 12–24 h</div><div><b>' + tat[3] + '</b> over 24 h</div></div></div></div>' +
+      '<div class="tiny" style="line-height:2"><div><b>' + tat[0] + '</b> case' + (tat[0] === 1 ? '' : 's') + ' under 4 h</div><div><b>' + tat[1] + '</b> 4–12 h</div><div><b>' + tat[2] + '</b> 12–24 h</div><div><b>' + tat[3] + '</b> over 24 h</div></div></div></div>' +
       '</div>' +
       '<div class="box" style="margin-top:16px"><div class="box-head"><h3>Regulatory pack</h3><span class="badge soft">what an FRA-registered broker files</span></div><div class="box-body">' +
       '<div class="list-row"><span class="dot"></span><div><b>Quarterly statement to FRA</b><p>Policies intermediated, premiums, commissions and claims for the quarter.</p></div><span class="when">Q4 2026 draft</span></div>' +
